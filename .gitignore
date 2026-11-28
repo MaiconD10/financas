@@ -22,3 +22,9 @@ db.sqlite3
 
 # Logs
 *.log
+
+# Variáveis de ambiente
+.env
+
+# Dump do banco (tem dados pessoais e senhas)
+dados.json

@@ -16,4 +16,4 @@ class TransacaoSerializer(serializers.ModelSerializer):
     def validate_valor(self, valor):
         if valor <= 0:
             raise serializers.ValidationError('O valor precisa ser maior que zero.')
-        return valor
+        return valor 
