@@ -1,8 +1,10 @@
-from django.http import JsonResponse
+from rest_framework.decorators import api_view 
+from rest_framework.response import Response 
+from .models import Categoria 
+from .serializers import CategoriaSerializer 
 
-from .models import Categoria
-
-
-def listar_categorias(request):
-    categorias = Categoria.objects.all().values('id', 'nome', 'tipo')
-    return JsonResponse(list(categorias), safe=False)
+@api_view(['GET']) 
+def listar_categorias(request):    
+    objetos = Categoria.objects.all()    
+    serializer = CategoriaSerializer(objetos, many=True)    
+    return Response(serializer.data)
